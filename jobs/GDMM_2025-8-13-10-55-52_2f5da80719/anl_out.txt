@@ -1,0 +1,9 @@
+Placement Time: 0.0007140636444091797s
+Buffer Time: 0.0045299530029296875s
+Volume Fraction: 0.29979999999999996
+Neighbors: [1, 1]
+Angle Neighbors: [0.0, 0.0]
+Neighbor Distance Average: [27.02207894230294, 27.02207894230294]
+Neighbor Distance Spread: [0.0, 0.0]
+LOP 2 Time: 0.006903171539306641s
+Total Time: 0.7450730800628662s

@@ -1,0 +1,5 @@
+Placement time: 0.316s
+Buffer time: 0.007s
+Volume fraction: 0.5011
+LOP=2 MATLAB time: 0.003s → {'status': 'Simulation completed'}
+Total runtime: 0.878s

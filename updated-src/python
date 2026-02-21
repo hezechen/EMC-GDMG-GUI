@@ -1,0 +1,59 @@
+import os
+import numpy as np
+from .fvdam_global import fvdam_global
+from .loading import loading
+from .loading_plastic import loading_plastic
+
+
+def python_exec(
+    file_input_title: str,
+    file_output_title: str,
+    string_title: str,
+    LOP: int,
+    load_initial: float,
+    load_max: float,
+    incr_NUM: int
+):
+    """
+    Python equivalent of MATLAB's `python_exec.m`
+    """
+    # Clear-like operations
+    os.makedirs(string_title, exist_ok=True)
+
+    # Load input data from file (assume .fgm is structured properly)
+    # Placeholder: you’ll want to write a function to parse .fgm into usable Python structures
+    material_data = load_fgm(file_input_title)
+
+    # Save parameters for downstream use
+    params = {
+        'file_input_title': file_input_title,
+        'file_output_title': file_output_title,
+        'string_title': string_title,
+        'LOP': LOP,
+        'load_initial': load_initial,
+        'load_max': load_max,
+        'incr_NUM': incr_NUM
+    }
+
+    # Run the main simulation logic
+    fvdam_global(material_data, params)
+
+    # Apply loading
+    if LOP == 1:
+        loading(material_data, params)
+    else:
+        loading_plastic(material_data, params)
+
+    # Save or export results as needed
+    save_output(file_output_title, material_data)
+
+
+def load_fgm(filepath):
+    # Placeholder for loading your .fgm file
+    # You’ll need to define how to parse .fgm files
+    return {}
+
+def save_output(filepath, data):
+    # Placeholder for writing output
+    with open(filepath, 'w') as f:
+        f.write(str(data))
